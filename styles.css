@@ -274,3 +274,5 @@ footer{border-color:#dfe7f1}
 @media(max-width:700px){.desktop-shopping{display:none}}
 
 .nav-count[hidden]{display:none}
+
+.shopping-store-label{display:block;margin-top:10px}.shopping-store-field{display:block;margin-top:5px;margin-bottom:12px}
