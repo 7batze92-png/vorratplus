@@ -244,3 +244,7 @@ footer{border-color:#dfe7f1}
  .welcome>div:first-child{min-width:0}
  body{overflow-x:hidden}
 }
+
+.product-icon.has-photo{overflow:hidden;padding:3px;background:#fff}
+.product-photo{display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
+:root[data-theme="dark"] .product-icon.has-photo{background:#f8fafc;border-color:#fff}
