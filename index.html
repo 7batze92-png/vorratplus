@@ -34,8 +34,8 @@
 
       <section class="stats" aria-label="Übersicht">
         <article class="stat-card"><span class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 7h16M6 4v16h12V4M9 10h6m-6 4h6"/></svg></span><div><span class="stat-value" id="countAll">0</span><span class="stat-label">Artikel gesamt</span></div><span class="stat-accent">↗</span></article>
-        <article class="stat-card"><span class="stat-icon amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="stat-value" id="countSoon">0</span><span class="stat-label">Bald aufbrauchen</span></div><span class="stat-accent amber-text">!</span></article>
-        <article class="stat-card"><span class="stat-icon lilac"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8"/><circle cx="18" cy="17" r="3"/></svg></span><div><span class="stat-value" id="countLow">0</span><span class="stat-label">Wird knapp</span></div><span class="stat-accent lilac-text">⌁</span></article>
+        <button class="stat-card stat-card-action" type="button" data-stat-filter="soon" aria-pressed="false"><span class="stat-icon amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="stat-value" id="countSoon">0</span><span class="stat-label">Bald aufbrauchen</span></div><span class="stat-accent amber-text">!</span></button>
+        <button class="stat-card stat-card-action" type="button" data-stat-filter="low" aria-pressed="false"><span class="stat-icon lilac"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8"/><circle cx="18" cy="17" r="3"/></svg></span><div><span class="stat-value" id="countLow">0</span><span class="stat-label">Wird knapp</span></div><span class="stat-accent lilac-text">⌁</span></button>
       </section>
 
       <section class="inventory-section">
@@ -44,7 +44,7 @@
         <nav class="filters" aria-label="Nach Vorrat filtern" id="filters">
           <button class="filter" type="button" data-filter="Kühlschrank" aria-pressed="false"><span class="filter-dot fridge-dot">❄</span><span class="filter-name">Kühlschrank</span><span class="filter-count" id="filter-fridge">0</span></button>
           <button class="filter" type="button" data-filter="Gefrierfach" aria-pressed="false"><span class="filter-dot freezer-dot">✳</span><span class="filter-name">Gefrierfach</span><span class="filter-count" id="filter-freezer">0</span></button>
-          <button class="filter" type="button" data-filter="Vorratsschrank" aria-pressed="false"><span class="filter-dot pantry-dot">▤</span><span class="filter-name">Vorratsschrank</span><span class="filter-count" id="filter-pantry">0</span></button>
+          <button class="filter" type="button" data-filter="Vorratsschrank" aria-pressed="false"><span class="filter-dot pantry-dot">▤</span><span class="filter-name">Vorrat</span><span class="filter-count" id="filter-pantry">0</span></button>
           <button class="filter" type="button" data-filter="mehl" aria-pressed="false"><span class="filter-dot pantry-dot">🌾</span><span class="filter-name">Mehl</span><span class="filter-count" id="filter-mehl">0</span></button>
         </nav>
         <div id="itemList" class="item-list"></div>
@@ -66,6 +66,6 @@
   <dialog id="dataDialog" class="dialog small-dialog"><div class="dialog-head"><div><p class="eyebrow">DEINE DATEN</p><h2>Alles dabei.</h2></div><button class="close-button" id="closeData" aria-label="Schließen">×</button></div><p class="dialog-copy">Deine Vorräte liegen nur in diesem Browser. Sichere eine Kopie oder importiere einen bestehenden Stand.</p><div class="data-actions"><button id="exportButton" class="secondary-button">↓&nbsp; Daten exportieren</button><label class="secondary-button import-label">↑&nbsp; Daten importieren<input id="importInput" type="file" accept="application/json" hidden></label><button id="resetButton" class="danger-button">Alle Daten löschen</button></div></dialog>
   <dialog id="scannerDialog" class="dialog scanner-dialog"><div class="dialog-head"><div><p class="eyebrow">ARTIKEL ERKENNEN</p><h2>Barcode scannen</h2></div><button class="close-button" id="closeScanner" aria-label="Schließen">×</button></div><div class="camera-frame"><video id="scannerVideo" muted playsinline></video><div class="scan-guide"><span></span></div><div class="camera-placeholder" id="cameraPlaceholder"><span>▥</span><strong>Kamera wird vorbereitet …</strong></div></div><p class="scanner-status" id="scannerStatus" aria-live="polite">Richte die Kamera auf den Barcode.</p><div class="manual-scan"><label class="field-label" for="manualBarcode">Oder Barcode-Nummer eingeben</label><div class="manual-row"><input class="field" id="manualBarcode" inputmode="numeric" autocomplete="off" placeholder="z. B. 4001234567890"><button class="primary-button" id="lookupBarcode">Suchen <span>→</span></button></div></div><p class="scanner-note">Produktnamen werden über Open Food Facts gesucht. Der Barcode wird mit deinem Vorrat gespeichert.</p></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>
