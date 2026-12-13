@@ -45,3 +45,22 @@
 :root[data-theme="dark"] .theme-button .sun-icon{display:block}
 .theme-button .sun-icon{display:none}
 .theme-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Large location tiles */
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:16px 0 18px;margin:0}
+.filter{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;min-height:84px;padding:14px 16px;border:1px solid #e5e9e1;border-radius:13px;background:#fff;color:#445044;text-align:left;white-space:normal;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
+.filter:hover{border-color:#b9c9b3;transform:translateY(-1px)}
+.filter:focus-visible{outline:3px solid #8eaa7a;outline-offset:2px}
+.filter.active{background:#e9eee6;border-color:#94ad8c;box-shadow:0 4px 14px #365d4817;color:#294936}
+.filter-dot{width:42px;height:42px;border-radius:12px;font-size:16px}
+.filter-name{font-size:13px;font-weight:600;line-height:1.25}
+.filter-count{display:grid;place-items:center;min-width:29px;height:29px;padding:0 8px;border-radius:999px;background:#f0f2ed;color:#5d685a;font-size:12px;font-weight:700}
+.filter.active .filter-count{background:#d6e2d2;color:#2d4d34}
+.filter-prompt{margin-top:0}
+:root[data-theme="dark"] .filter{background:#252c27;border-color:#39413a;color:#cbd5ca}
+:root[data-theme="dark"] .filter:hover{border-color:#61745e}
+:root[data-theme="dark"] .filter.active{background:#344638;border-color:#789574;color:#e3efe1;box-shadow:0 4px 16px #00000028}
+:root[data-theme="dark"] .filter-count{background:#363e36;color:#d0d9ce}
+:root[data-theme="dark"] .filter.active .filter-count{background:#435a44;color:#e5f1e2}
+@media(max-width:700px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding:14px 0 16px}.filter{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:34px auto;align-content:space-between;gap:8px 6px;min-height:92px;padding:12px}.filter-dot{grid-column:1;grid-row:1;width:32px;height:32px;border-radius:9px;font-size:13px}.filter-name{grid-column:1;grid-row:2;font-size:12px}.filter-count{grid-column:2;grid-row:1;align-self:start;min-width:27px;height:27px;padding:0 7px;font-size:11px}}
+@media(max-width:380px){.filters{margin:0;padding:13px 0 15px;gap:8px}.filter{min-height:88px;padding:10px}.filter-name{font-size:11px}}

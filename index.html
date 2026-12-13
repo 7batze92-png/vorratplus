@@ -42,11 +42,10 @@
         <div class="section-heading"><div><p class="eyebrow">DEINE KÜCHE</p><h2>Deine Vorräte</h2></div><button class="text-button" id="manageButton">Daten sichern <span>↗</span></button></div>
         <div class="toolbar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Was suchst du?" autocomplete="off"><kbd>⌘ K</kbd></label><button class="sort-button" id="sortButton"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>Sortieren</span></button></div>
         <nav class="filters" aria-label="Nach Lagerort filtern" id="filters">
-          <button class="filter active" data-filter="all"><span class="filter-dot all-dot"></span>Alles <span class="filter-count" id="filter-all">0</span></button>
-          <button class="filter" data-filter="Kühlschrank"><span class="filter-dot fridge-dot">❄</span>Kühlschrank <span class="filter-count" id="filter-fridge">0</span></button>
-          <button class="filter" data-filter="Gefrierfach"><span class="filter-dot freezer-dot">✳</span>Gefrierfach <span class="filter-count" id="filter-freezer">0</span></button>
-          <button class="filter" data-filter="Vorratsschrank"><span class="filter-dot pantry-dot">▤</span>Vorratsschrank <span class="filter-count" id="filter-pantry">0</span></button>
-          <button class="filter" data-filter="low"><span class="filter-dot low-dot">!</span>Wird knapp <span class="filter-count" id="filter-low">0</span></button>
+          <button class="filter" type="button" data-filter="Kühlschrank" aria-pressed="false"><span class="filter-dot fridge-dot">❄</span><span class="filter-name">Kühlschrank</span><span class="filter-count" id="filter-fridge">0</span></button>
+          <button class="filter" type="button" data-filter="Gefrierfach" aria-pressed="false"><span class="filter-dot freezer-dot">✳</span><span class="filter-name">Gefrierfach</span><span class="filter-count" id="filter-freezer">0</span></button>
+          <button class="filter" type="button" data-filter="Vorratsschrank" aria-pressed="false"><span class="filter-dot pantry-dot">▤</span><span class="filter-name">Vorratsschrank</span><span class="filter-count" id="filter-pantry">0</span></button>
+          <button class="filter" type="button" data-filter="low" aria-pressed="false"><span class="filter-dot low-dot">!</span><span class="filter-name">Wird knapp</span><span class="filter-count" id="filter-low">0</span></button>
         </nav>
         <div id="itemList" class="item-list"></div>
       </section>
