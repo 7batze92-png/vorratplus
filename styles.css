@@ -64,3 +64,5 @@
 :root[data-theme="dark"] .filter.active .filter-count{background:#435a44;color:#e5f1e2}
 @media(max-width:700px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding:14px 0 16px}.filter{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:34px auto;align-content:space-between;gap:8px 6px;min-height:92px;padding:12px}.filter-dot{grid-column:1;grid-row:1;width:32px;height:32px;border-radius:9px;font-size:13px}.filter-name{grid-column:1;grid-row:2;font-size:12px}.filter-count{grid-column:2;grid-row:1;align-self:start;min-width:27px;height:27px;padding:0 7px;font-size:11px}}
 @media(max-width:380px){.filters{margin:0;padding:13px 0 15px;gap:8px}.filter{min-height:88px;padding:10px}.filter-name{font-size:11px}}
+
+.stat-card-action{width:100%;font:inherit;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}.stat-card-action:hover{transform:translateY(-1px);border-color:#aab8a3}.stat-card-action:focus-visible{outline:2px solid var(--green);outline-offset:3px}.stat-card-action.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
