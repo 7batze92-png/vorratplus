@@ -15,7 +15,7 @@
       document.documentElement.dataset.theme = useDark ? 'dark' : 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=30">
   <title>VorratPlus – Dein Vorrat im Blick</title>
 </head>
 <body>
@@ -54,7 +54,7 @@
 
   <dialog id="itemDialog" class="dialog"><form id="itemForm" method="dialog">
     <div class="dialog-head"><div><p class="eyebrow">VORRAT PFLEGEN</p><h2 id="dialogTitle">Neuer Artikel</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Schließen">×</button></div>
-    <input type="hidden" id="itemId"><input type="hidden" id="itemBarcode">
+    <input type="hidden" id="itemId"><input type="hidden" id="itemBarcode"><input type="hidden" id="itemImage">
     <label class="field-label" for="itemName">Was möchtest du eintragen?</label><input class="field" id="itemName" required maxlength="60" placeholder="z. B. Hafermilch"><p class="scanner-note" id="lookupStatus" aria-live="polite" hidden></p>
     <div class="field-row"><div class="field-group"><label class="field-label" for="itemAmount">Menge</label><input class="field" id="itemAmount" inputmode="decimal" value="1" placeholder="1"></div><div class="field-group"><label class="field-label" for="itemUnit">Einheit</label><select class="field" id="itemUnit"><option>Stück</option><option>Packung</option><option>Packungen</option><option>g</option><option>kg</option><option>ml</option><option>l</option><option>Beutel</option><option>Glas</option></select></div></div>
     <div class="field-row"><div class="field-group"><label class="field-label" for="itemPlace">Aufbewahrungsort</label><select class="field" id="itemPlace"><option>Kühlschrank</option><option>Gefrierfach</option><option>Vorratsschrank</option><option>Mehl</option><option>Sonstiges</option></select></div><div class="field-group"><label class="field-label" for="itemCategory">Kategorie</label><select class="field" id="itemCategory"><option>Obst & Gemüse</option><option>Milchprodukte</option><option>Fleisch & Fisch</option><option>Trockenwaren</option><option>Tiefkühl</option><option>Getränke</option><option>Sonstiges</option></select></div></div>
@@ -72,6 +72,6 @@
     <button type="button" class="mobile-nav-item" data-mobile-nav="more" aria-label="Mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Mehr</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
 </body>
 </html>
