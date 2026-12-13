@@ -257,3 +257,5 @@ body::after{background-image:radial-gradient(#6986a415 .65px,transparent .75px);
 :root[data-theme="dark"] body{background:radial-gradient(ellipse at 88% 0%,#19385b 0,transparent 34rem),radial-gradient(ellipse at 9% 36%,#12363b 0,transparent 32rem),radial-gradient(ellipse at 75% 100%,#3b2b2729 0,transparent 32rem),linear-gradient(155deg,#080e18 0%,#0c1522 52%,#101820 100%);background-attachment:fixed}
 :root[data-theme="dark"] body::before{background:radial-gradient(ellipse at 13% 14%,#318cae24 0,transparent 32%),radial-gradient(ellipse at 88% 50%,#d58d4220 0,transparent 30%),radial-gradient(ellipse at 50% 100%,#4fa88716 0,transparent 34%);filter:blur(22px)}
 :root[data-theme="dark"] body::after{background-image:radial-gradient(#b8d4ff14 .65px,transparent .75px);opacity:.28}
+
+body{min-height:100vh}
