@@ -8,6 +8,13 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('vorratplus.pwa.theme.v1');
+      const useDark = savedTheme === 'dark' || (savedTheme === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = useDark ? 'dark' : 'light';
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
   <title>VorratPlus – Dein Vorrat im Blick</title>
 </head>
@@ -16,7 +23,7 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="VorratPlus Startseite"><span class="brand-mark">v.</span><span>vorrat<span class="brand-light">plus</span></span></a>
       <button class="icon-button install-button" id="installButton" hidden aria-label="App installieren" title="App installieren"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></button>
-      <button class="avatar" aria-label="Vorratsdaten verwalten" id="dataButton">L</button>
+      <button class="icon-button theme-button" id="themeButton" type="button" aria-label="Dunkelmodus aktivieren" title="Dunkelmodus aktivieren"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button class="avatar" aria-label="Vorratsdaten verwalten" id="dataButton">L</button>
     </header>
 
     <main>

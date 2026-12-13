@@ -11,6 +11,9 @@ let items;try{const stored=localStorage.getItem(STORAGE_KEY);items=stored===null
 let activeFilter='all',sortByExpiry=true,installPrompt=null,toastTimer,readerControls=null,scannerBusy=false,zxingPromise=null,scannerSession=0;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const itemDialog=$('#itemDialog'),dataDialog=$('#dataDialog');
+function syncThemeButton(){const dark=document.documentElement.dataset.theme==='dark';const button=$('#themeButton');button.setAttribute('aria-label',dark?'Hellen Modus aktivieren':'Dunkelmodus aktivieren');button.title=button.getAttribute('aria-label');const meta=$('meta[name="theme-color"]');if(meta)meta.content=dark?'#20231f':'#f6f7f3'}
+$('#themeButton').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('vorratplus.pwa.theme.v1',theme)}catch{}syncThemeButton()});
+syncThemeButton();
 const icons={'Obst & Gemüse':'🥕','Milchprodukte':'🥛','Fleisch & Fisch':'🐟','Trockenwaren':'🌾','Tiefkühl':'🧊','Getränke':'🫙','Sonstiges':'🛒'};
 const expiryInfo=item=>{if(!item.date)return null;const today=new Date();today.setHours(0,0,0,0);const date=new Date(`${item.date}T00:00:00`);const days=Math.round((date-today)/86400000);if(days<0)return{label:'Abgelaufen',state:'expired',days};if(days===0)return{label:'Heute aufbrauchen',state:'soon',days};if(days<=3)return{label:`Noch ${days} Tage`,state:'soon',days};return{label:new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'short'}).format(date),state:'',days}};
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
