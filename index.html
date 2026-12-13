@@ -72,6 +72,7 @@
       <div class="shopping-add-row"><input class="field" id="shoppingName" maxlength="60" placeholder="z. B. Bananen" required><button class="primary-button" type="submit" aria-label="Zur Einkaufsliste hinzufügen">＋</button></div>
       <label class="field-label" for="shoppingAmount">Menge <span class="optional">optional</span></label>
       <input class="field" id="shoppingAmount" maxlength="30" placeholder="z. B. 2 Stück">
+      <label class="check-row shopping-stock-option"><input id="shoppingAddToInventory" type="checkbox"><span class="check-custom"></span><span>Nach dem Einkauf in den Bestand übernehmen</span></label>
     </form>
     <p class="shopping-summary" id="shoppingSummary" aria-live="polite"></p>
     <div class="empty-state shopping-empty" id="shoppingEmpty"><div class="empty-illustration">🛒</div><strong>Deine Liste ist noch leer</strong><p>Füge oben deinen ersten Artikel hinzu.</p></div>
@@ -87,6 +88,6 @@
     <button type="button" class="mobile-nav-item" data-mobile-nav="more" aria-label="Mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Mehr</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=29"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>
