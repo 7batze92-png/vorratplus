@@ -21,7 +21,7 @@ function guessProduct(product,name=''){const text=[name,product.categories||'',.
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
 function notify(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
 function render(){const q=$('#searchInput').value.trim().toLocaleLowerCase('de');const soon=items.filter(i=>{const x=expiryInfo(i);return x&&x.days<=3}).length;
- $('#countAll').textContent=items.length;$('#countSoon').textContent=soon;$('#countLow').textContent=items.filter(i=>i.low).length;
+ $('#countSoon').textContent=soon;$('#countLow').textContent=items.filter(i=>i.low).length;
  const counts={fridge:items.filter(i=>i.place==='Kühlschrank').length,freezer:items.filter(i=>i.place==='Gefrierfach').length,pantry:items.filter(i=>i.place==='Vorratsschrank').length,mehl:items.filter(i=>i.name.toLocaleLowerCase('de').includes('mehl')).length};Object.entries(counts).forEach(([k,v])=>{const el=$(`#filter-${k}`);if(el)el.textContent=v});
  $$('.filter').forEach(button=>{const selected=button.dataset.filter===activeFilter;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))});
  $$('[data-stat-filter]').forEach(button=>{const selected=button.dataset.statFilter===activeFilter;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))});
