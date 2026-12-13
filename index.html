@@ -15,7 +15,7 @@
       document.documentElement.dataset.theme = useDark ? 'dark' : 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <title>VorratPlus – Dein Vorrat im Blick</title>
 </head>
 <body>
@@ -41,10 +41,10 @@
         <div class="section-heading"><div><p class="eyebrow">DEINE KÜCHE</p><h2>Deine Vorräte</h2></div><button class="text-button" id="manageButton">Daten sichern <span>↗</span></button></div>
         <div class="toolbar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Was suchst du?" autocomplete="off"><kbd>⌘ K</kbd></label><button class="sort-button" id="sortButton"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>Sortieren</span></button></div>
         <nav class="filters" aria-label="Nach Vorrat filtern" id="filters">
-          <button class="filter" type="button" data-filter="Kühlschrank" aria-pressed="false"><span class="filter-dot fridge-dot">❄</span><span class="filter-name">Kühlschrank</span><span class="filter-count" id="filter-fridge">0</span></button>
-          <button class="filter" type="button" data-filter="Gefrierfach" aria-pressed="false"><span class="filter-dot freezer-dot">✳</span><span class="filter-name">Gefrierfach</span><span class="filter-count" id="filter-freezer">0</span></button>
-          <button class="filter" type="button" data-filter="Vorratsschrank" aria-pressed="false"><span class="filter-dot pantry-dot">▤</span><span class="filter-name">Vorrat</span><span class="filter-count" id="filter-pantry">0</span></button>
-          <button class="filter" type="button" data-filter="mehl" aria-pressed="false"><span class="filter-dot pantry-dot">🌾</span><span class="filter-name">Mehl</span><span class="filter-count" id="filter-mehl">0</span></button>
+          <button class="filter" type="button" data-filter="Kühlschrank" aria-pressed="false"><span class="filter-dot fridge-dot">🧊</span><span class="filter-name">Kühlschrank</span><span class="filter-count" id="filter-fridge">0</span></button>
+          <button class="filter" type="button" data-filter="Gefrierfach" aria-pressed="false"><span class="filter-dot freezer-dot">❄️</span><span class="filter-name">Gefrierfach</span><span class="filter-count" id="filter-freezer">0</span></button>
+          <button class="filter" type="button" data-filter="Vorratsschrank" aria-pressed="false"><span class="filter-dot pantry-dot">🥫</span><span class="filter-name">Vorrat</span><span class="filter-count" id="filter-pantry">0</span></button>
+          <button class="filter" type="button" data-filter="mehl" aria-pressed="false"><span class="filter-dot flour-dot">🌾</span><span class="filter-name">Mehl</span><span class="filter-count" id="filter-mehl">0</span></button>
         </nav>
         <div id="itemList" class="item-list"></div>
       </section>
@@ -64,7 +64,14 @@
   </form></dialog>
   <dialog id="dataDialog" class="dialog small-dialog"><div class="dialog-head"><div><p class="eyebrow">DEINE DATEN</p><h2>Alles dabei.</h2></div><button class="close-button" id="closeData" aria-label="Schließen">×</button></div><p class="dialog-copy">Deine Vorräte liegen nur in diesem Browser. Sichere eine Kopie oder importiere einen bestehenden Stand.</p><div class="data-actions"><button id="exportButton" class="secondary-button">↓&nbsp; Daten exportieren</button><label class="secondary-button import-label">↑&nbsp; Daten importieren<input id="importInput" type="file" accept="application/json" hidden></label><button id="resetButton" class="danger-button">Alle Daten löschen</button></div></dialog>
   <dialog id="scannerDialog" class="dialog scanner-dialog"><div class="dialog-head"><div><p class="eyebrow">ARTIKEL ERKENNEN</p><h2>Barcode scannen</h2></div><button class="close-button" id="closeScanner" aria-label="Schließen">×</button></div><div class="camera-frame"><video id="scannerVideo" muted playsinline></video><div class="scan-guide"><span></span></div><div class="camera-placeholder" id="cameraPlaceholder"><span>▥</span><strong>Kamera wird vorbereitet …</strong></div></div><p class="scanner-status" id="scannerStatus" aria-live="polite">Richte die Kamera auf den Barcode.</p><div class="manual-scan"><label class="field-label" for="manualBarcode">Oder Barcode-Nummer eingeben</label><div class="manual-row"><input class="field" id="manualBarcode" inputmode="numeric" autocomplete="off" placeholder="z. B. 4001234567890"><button class="primary-button" id="lookupBarcode">Suchen <span>→</span></button></div></div><p class="scanner-note">Produktnamen werden über Open Food Facts gesucht. Der Barcode wird mit deinem Vorrat gespeichert.</p></dialog>
+  <nav class="mobile-nav" aria-label="Hauptnavigation">
+    <button type="button" class="mobile-nav-item is-current" data-mobile-nav="overview" aria-label="Übersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Übersicht</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-nav="inventory" aria-label="Vorrat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM8 5V3h8v2M8 9h8M8 13h8M8 17h4"/></svg><span>Vorrat</span></button>
+    <button type="button" class="mobile-nav-add" data-mobile-nav="add" aria-label="Artikel hinzufügen">+</button>
+    <button type="button" class="mobile-nav-item" data-mobile-nav="soon" aria-label="Bald aufbrauchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ablauf</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-nav="more" aria-label="Mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Mehr</span></button>
+  </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
