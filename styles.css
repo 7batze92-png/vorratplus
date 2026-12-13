@@ -244,3 +244,33 @@ footer{border-color:#dfe7f1}
  .welcome>div:first-child{min-width:0}
  body{overflow-x:hidden}
 }
+
+.section-actions{display:flex;align-items:center;gap:7px}
+.nav-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#e8f0ff;color:#3478f6;font-size:10px;font-weight:700}
+.desktop-shopping{display:inline-flex;align-items:center;gap:6px;border:1px solid #dfe7f3;border-radius:9px;padding:7px 10px;background:#fff;color:#3478f6}
+:root[data-theme="dark"] .desktop-shopping{background:#131d2b;border-color:#2b3a51;color:#a9ceff}
+:root[data-theme="dark"] .nav-count{background:#24446c;color:#c6e0ff}
+.shopping-dialog{width:min(500px,calc(100% - 28px))}
+.shopping-form{display:grid;gap:7px}
+.shopping-add-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.shopping-add-row .primary-button{padding:0;font-size:21px}
+.shopping-summary{min-height:16px;margin:12px 0 6px;color:var(--muted);font-size:11px}
+.shopping-list{display:grid;gap:8px;max-height:42dvh;overflow:auto;list-style:none;padding:0;margin:0}
+.shopping-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.shopping-check{display:flex;align-items:center;gap:11px;min-width:0;flex:1;cursor:pointer}
+.shopping-check input{width:19px;height:19px;flex:none;margin:0;accent-color:#3478f6}
+.shopping-checkmark{display:none}
+.shopping-item-copy{display:grid;gap:3px;min-width:0}
+.shopping-item-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-size:13px;font-weight:600}
+.shopping-item-copy small{color:var(--muted);font-size:11px}
+.shopping-item.is-checked .shopping-item-copy strong,.shopping-item.is-checked .shopping-item-copy small{opacity:.55;text-decoration:line-through}
+.shopping-remove{width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:21px;cursor:pointer}
+.shopping-remove:hover{background:#fceeed;color:#bd5d48}
+:root[data-theme="dark"] .shopping-remove:hover{background:#432b2a;color:#ffada0}
+.shopping-empty{margin-top:8px}
+.shopping-empty[hidden]{display:none}
+.mobile-nav .shopping-nav{position:relative}
+.mobile-nav .shopping-nav .nav-count{position:absolute;top:2px;right:calc(50% - 25px);min-width:15px;height:15px;font-size:8px;padding:0 4px}
+@media(max-width:700px){.desktop-shopping{display:none}}
+
+.nav-count[hidden]{display:none}
