@@ -30,7 +30,40 @@ function loadZXing(){if(window.ZXing)return Promise.resolve(window.ZXing);if(zxi
 function stopScanner(){scannerBusy=false;if(readerControls){try{readerControls.stop()}catch{}readerControls=null}const video=$('#scannerVideo');if(video.srcObject){video.srcObject.getTracks().forEach(track=>track.stop());video.srcObject=null}video.pause()}
 async function openScanner(){scannerBusy=false;$('#manualBarcode').value='';$('#cameraPlaceholder').hidden=false;$('#cameraPlaceholder').innerHTML='<span>▥</span><strong>Kamera wird vorbereitet …</strong>';$('#scannerStatus').textContent='Richte die Kamera auf den Barcode.';scannerDialog.showModal();if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$('#scannerStatus').textContent='Die Kamera benötigt eine sichere HTTPS-Adresse. Du kannst den Barcode unten eingeben.';$('#cameraPlaceholder').innerHTML='<span>⌁</span><strong>Barcode-Nummer manuell eingeben</strong>';return}try{const ZXing=await loadZXing();if(!scannerDialog.open)return;const reader=new ZXing.BrowserMultiFormatReader();$('#cameraPlaceholder').hidden=true;$('#scannerStatus').textContent='Halte den Barcode ruhig in den Rahmen.';const controls=await reader.decodeFromVideoDevice(undefined,$('#scannerVideo'),(result,error,activeControls)=>{if(activeControls)readerControls=activeControls;if(result&&!scannerBusy){scannerBusy=true;const code=result.getText();stopScanner();scannerDialog.close();lookupBarcode(code)}});if(scannerDialog.open&&!scannerBusy)readerControls=controls;else controls.stop()}catch(error){if(!scannerDialog.open)return;stopScanner();$('#cameraPlaceholder').hidden=false;$('#cameraPlaceholder').innerHTML='<span>▥</span><strong>Kamerazugriff nicht möglich</strong>';$('#scannerStatus').textContent=error?.name==='NotAllowedError'?'Bitte erlaube den Kamerazugriff oder gib die Nummer unten ein.':'Scanner nicht verfügbar. Gib die Barcode-Nummer unten ein.'}}
 function guessProduct(product,name){const tags=(product.categories_tags||[]).join(' ').toLowerCase();const words=`${tags} ${name}`.toLowerCase();if(/frozen|ice-cream|tiefkühl|gefror|en:ice/.test(words))return{category:'Tiefkühl',place:'Gefrierfach'};if(/milk|dairy|cheese|yogurt|butter|milch|käse|joghurt|molkerei/.test(words))return{category:'Milchprodukte',place:'Kühlschrank'};if(/meat|fish|sausage|fleisch|fisch|wurst/.test(words))return{category:'Fleisch & Fisch',place:'Kühlschrank'};if(/fruit|vegetable|produce|obst|gemüse|salad|tomato/.test(words))return{category:'Obst & Gemüse',place:'Kühlschrank'};if(/beverage|drink|water|juice|getränk|saft|wasser/.test(words))return{category:'Getränke',place:'Vorratsschrank'};return{category:'Trockenwaren',place:'Vorratsschrank'}}
-async function lookupBarcode(rawCode){const code=String(rawCode||'').replace(/\D/g,'');if(!/^\d{8,14}$/.test(code)){notify('Bitte eine gültige EAN- oder UPC-Nummer eingeben');return}notify('Suche Produktdaten …');let product=null;try{const response=await fetch(`https://world.openfoodfacts.org/api/v3/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_de,abbreviated_product_name,brands,quantity,categories_tags`,{headers:{Accept:'application/json'}});if(!response.ok)throw Error('lookup failed');const data=await response.json();if(data.status===1)product=data.product}catch{}const name=(product?.product_name_de||product?.product_name||product?.abbreviated_product_name||'').trim();const guess=guessProduct(product||{},name);const draft={name,amount:'1',unit:'Packung',place:guess.place,category:guess.category,barcode:code,date:'',low:false};openEditor(draft);if(name)notify(`„${name}“ erkannt – bitte prüfen und speichern`);else{notify('Produkt nicht gefunden. Name bitte ergänzen');setTimeout(()=>$('#itemName').focus(),100)}}
+async function lookupBarcode(rawCode){
+ const code=String(rawCode||'').replace(/\D/g,'');
+ if(!/^\d{8,14}$/.test(code)){notify('Bitte eine gültige EAN- oder UPC-Nummer eingeben');return}
+ notify('Suche Produktdaten …');
+ let product=null,lookupFailed=false;
+ const fields='product_name,product_name_de,product_name_en,abbreviated_product_name,abbreviated_product_name_de,brands,quantity,categories,categories_tags';
+ const urls=[
+  `https://world.openfoodfacts.org/api/v3/product/${encodeURIComponent(code)}.json?fields=${fields}&cc=de&lc=de`,
+  `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${fields}`
+ ];
+ for(const url of urls){
+  try{
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);
+   let response;try{response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal})}finally{clearTimeout(timeout)}
+   if(response.status===404)continue;
+   if(!response.ok)throw Error(`Open Food Facts HTTP ${response.status}`);
+   const data=await response.json();
+   const candidate=data?.product;
+   if(candidate&&typeof candidate==='object'&&(data.status==='success'||data.status==='success_with_warnings'||data.status==='success_with_errors'||data.status===1||data.status==null)){
+    product=candidate;
+    if((candidate.product_name_de||candidate.product_name||candidate.product_name_en||candidate.abbreviated_product_name||candidate.abbreviated_product_name_de))break;
+   }
+  }catch{lookupFailed=true}
+ }
+ const name=(product?.product_name_de||product?.product_name||product?.product_name_en||product?.abbreviated_product_name_de||product?.abbreviated_product_name||'').trim();
+ const brand=(product?.brands||'').split(',')[0].trim();
+ const displayName=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?`${brand} ${name}`:name;
+ const guess=guessProduct(product||{},displayName);
+ const draft={name:displayName,amount:'1',unit:'Packung',place:guess.place,category:guess.category,barcode:code,date:'',low:false};
+ openEditor(draft);
+ if(displayName)notify(`„${displayName}“ erkannt – bitte prüfen und speichern`);
+ else if(lookupFailed)notify('Produktdaten gerade nicht erreichbar. Name bitte ergänzen');
+ else{notify('Produkt noch nicht in der Datenbank. Name bitte ergänzen');setTimeout(()=>$('#itemName').focus(),100)}
+}
 $('#scanButton').addEventListener('click',openScanner);$('#closeScanner').addEventListener('click',()=>{stopScanner();scannerDialog.close()});scannerDialog.addEventListener('cancel',stopScanner);scannerDialog.addEventListener('close',stopScanner);$('#lookupBarcode').addEventListener('click',()=>{const code=$('#manualBarcode').value;stopScanner();scannerDialog.close();lookupBarcode(code)});$('#manualBarcode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#lookupBarcode').click()}});
 $('#addButton').addEventListener('click',()=>openEditor());$('#closeDialog').addEventListener('click',()=>itemDialog.close());$('#cancelDialog').addEventListener('click',()=>itemDialog.close());$('#searchInput').addEventListener('input',render);
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;$$('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
