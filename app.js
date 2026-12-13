@@ -27,13 +27,13 @@ function openEditor(item){$('#itemForm').reset();$('#itemId').value=item?.id||''
 $('#itemForm').addEventListener('submit',e=>{e.preventDefault();const id=$('#itemId').value;const value={id:id||crypto.randomUUID(),name:$('#itemName').value.trim(),amount:$('#itemAmount').value.trim()||'1',unit:$('#itemUnit').value,place:$('#itemPlace').value,category:$('#itemCategory').value,date:$('#itemDate').value,low:$('#itemLow').checked,barcode:$('#itemBarcode').value||''};if(id)items=items.map(i=>i.id===id?value:i);else items.unshift(value);save();itemDialog.close();render();notify(id?'Änderungen gespeichert':'Artikel hinzugefügt')});
 
 function loadZXing(){if(window.ZXing)return Promise.resolve(window.ZXing);if(zxingPromise)return zxingPromise;zxingPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';script.onload=()=>window.ZXing?resolve(window.ZXing):reject(Error('Scanner-Bibliothek nicht verfügbar'));script.onerror=()=>reject(Error('Scanner-Bibliothek konnte nicht geladen werden'));document.head.append(script)});return zxingPromise}
-function stopScanner(){scannerBusy=false;if(readerControls){try{readerControls.stop()}catch{}readerControls=null}const video=$('#scannerVideo');if(video.srcObject){video.srcObject.getTracks().forEach(track=>track.stop());video.srcObject=null}video.pause()}
-async function openScanner(){scannerBusy=false;$('#manualBarcode').value='';$('#cameraPlaceholder').hidden=false;$('#cameraPlaceholder').innerHTML='<span>▥</span><strong>Kamera wird vorbereitet …</strong>';$('#scannerStatus').textContent='Richte die Kamera auf den Barcode.';scannerDialog.showModal();if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$('#scannerStatus').textContent='Die Kamera benötigt eine sichere HTTPS-Adresse. Du kannst den Barcode unten eingeben.';$('#cameraPlaceholder').innerHTML='<span>⌁</span><strong>Barcode-Nummer manuell eingeben</strong>';return}try{const ZXing=await loadZXing();if(!scannerDialog.open)return;const reader=new ZXing.BrowserMultiFormatReader();$('#cameraPlaceholder').hidden=true;$('#scannerStatus').textContent='Halte den Barcode ruhig in den Rahmen.';const controls=await reader.decodeFromVideoDevice(undefined,$('#scannerVideo'),(result,error,activeControls)=>{if(activeControls)readerControls=activeControls;if(result&&!scannerBusy){scannerBusy=true;const code=result.getText();stopScanner();scannerDialog.close();lookupBarcode(code)}});if(scannerDialog.open&&!scannerBusy)readerControls=controls;else controls.stop()}catch(error){if(!scannerDialog.open)return;stopScanner();$('#cameraPlaceholder').hidden=false;$('#cameraPlaceholder').innerHTML='<span>▥</span><strong>Kamerazugriff nicht möglich</strong>';$('#scannerStatus').textContent=error?.name==='NotAllowedError'?'Bitte erlaube den Kamerazugriff oder gib die Nummer unten ein.':'Scanner nicht verfügbar. Gib die Barcode-Nummer unten ein.'}}
-function guessProduct(product,name){const tags=(product.categories_tags||[]).join(' ').toLowerCase();const words=`${tags} ${name}`.toLowerCase();if(/frozen|ice-cream|tiefkühl|gefror|en:ice/.test(words))return{category:'Tiefkühl',place:'Gefrierfach'};if(/milk|dairy|cheese|yogurt|butter|milch|käse|joghurt|molkerei/.test(words))return{category:'Milchprodukte',place:'Kühlschrank'};if(/meat|fish|sausage|fleisch|fisch|wurst/.test(words))return{category:'Fleisch & Fisch',place:'Kühlschrank'};if(/fruit|vegetable|produce|obst|gemüse|salad|tomato/.test(words))return{category:'Obst & Gemüse',place:'Kühlschrank'};if(/beverage|drink|water|juice|getränk|saft|wasser/.test(words))return{category:'Getränke',place:'Vorratsschrank'};return{category:'Trockenwaren',place:'Vorratsschrank'}}
-async function lookupBarcode(rawCode){
+function stopScanner(){if(readerControls){try{readerControls.stop()}catch{}readerControls=null}const video=$('#scannerVideo');if(video.srcObject){video.srcObject.getTracks().forEach(track=>track.stop());video.srcObject=null}video.pause()}
+async function openScanner(){scannerBusy=false;$('#manualBarcode').value='';$('#cameraPlaceholder').hidden=false;$('#cameraPlaceholder').innerHTML='<span>▥</span><strong>Kamera wird vorbereitet …</strong>';$('#scannerStatus').textContent='Richte die Kamera auf den Barcode.';scannerDialog.showModal();if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$('#scannerStatus').textContent='Die Kamera benötigt eine sichere HTTPS-Adresse. Du kannst den Barcode unten eingeben.';$('#cameraPlaceholder').innerHTML='<span>⌁</span><strong>Barcode-Nummer manuell eingeben</strong>';return}try{const ZXing=await loadZXing();if(!scannerDialog.open)return;const reader=new ZXing.BrowserMultiFormatReader();$('#cameraPlaceholder').hidden=true;$('#scannerStatus').textContent='Halte den Barcode ruhig in den Rahmen.';const controls=await reader.decodeFromVideoDevice(undefined,$('#scannerVideo'),(result,error,activeControls)=>{if(activeControls)readerControls=activeControls;if(result&&!scannerBusy){scannerBusy=true;const code=result.getText();stopScanner();$('#scannerStatus').textContent='Barcode erkannt. Produktdaten werden geladen …';lookupBarcode(code,{fromScanner:true})}});if(scannerDialog.open&&!scannerBusy)readerControls=controls;else controls.stop()}catch(error){if(!scannerDialog.open)return;stopScanner();$('#cameraPlaceholder').hidden=false;$('#cameraPlaceholder').innerHTML='<span>▥</span><strong>Kamerazugriff nicht möglich</strong>';$('#scannerStatus').textContent=error?.name==='NotAllowedError'?'Bitte erlaube den Kamerazugriff oder gib die Nummer unten ein.':'Scanner nicht verfügbar. Gib die Barcode-Nummer unten ein.'}}
+async function lookupBarcode(rawCode,{fromScanner=false}={}){
+ const status=$('#scannerStatus');
  const code=String(rawCode||'').replace(/\D/g,'');
- if(!/^\d{8,14}$/.test(code)){notify('Bitte eine gültige EAN- oder UPC-Nummer eingeben');return}
- notify('Suche Produktdaten …');
+ if(!/^\d{8,14}$/.test(code)){if(fromScanner)status.textContent='Kein gültiger Barcode. Bitte erneut scannen oder die Nummer eingeben.';else notify('Bitte eine gültige EAN- oder UPC-Nummer eingeben');return}
+ if(fromScanner)status.textContent='Produktdaten werden geladen …';
  let product=null,lookupFailed=false;
  const fields='product_name,product_name_de,product_name_en,abbreviated_product_name,abbreviated_product_name_de,brands,quantity,categories,categories_tags';
  const urls=[
@@ -46,11 +46,10 @@ async function lookupBarcode(rawCode){
    let response;try{response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal})}finally{clearTimeout(timeout)}
    if(response.status===404)continue;
    if(!response.ok)throw Error(`Open Food Facts HTTP ${response.status}`);
-   const data=await response.json();
-   const candidate=data?.product;
+   const data=await response.json();const candidate=data?.product;
    if(candidate&&typeof candidate==='object'&&(data.status==='success'||data.status==='success_with_warnings'||data.status==='success_with_errors'||data.status===1||data.status==null)){
     product=candidate;
-    if((candidate.product_name_de||candidate.product_name||candidate.product_name_en||candidate.abbreviated_product_name||candidate.abbreviated_product_name_de))break;
+    if(candidate.product_name_de||candidate.product_name||candidate.product_name_en||candidate.abbreviated_product_name||candidate.abbreviated_product_name_de)break;
    }
   }catch{lookupFailed=true}
  }
@@ -59,10 +58,9 @@ async function lookupBarcode(rawCode){
  const displayName=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?`${brand} ${name}`:name;
  const guess=guessProduct(product||{},displayName);
  const draft={name:displayName,amount:'1',unit:'Packung',place:guess.place,category:guess.category,barcode:code,date:'',low:false};
+ if(fromScanner){scannerDialog.close();status.textContent=displayName?'Produkt gefunden. Bitte Angaben prüfen.':lookupFailed?'Produktdaten nicht erreichbar. Name bitte ergänzen.':'Produkt nicht in der Datenbank. Name bitte ergänzen.'}
  openEditor(draft);
- if(displayName)notify(`„${displayName}“ erkannt – bitte prüfen und speichern`);
- else if(lookupFailed)notify('Produktdaten gerade nicht erreichbar. Name bitte ergänzen');
- else{notify('Produkt noch nicht in der Datenbank. Name bitte ergänzen');setTimeout(()=>$('#itemName').focus(),100)}
+ if(!displayName)setTimeout(()=>$('#itemName').focus(),100);
 }
 $('#scanButton').addEventListener('click',openScanner);$('#closeScanner').addEventListener('click',()=>{stopScanner();scannerDialog.close()});scannerDialog.addEventListener('cancel',stopScanner);scannerDialog.addEventListener('close',stopScanner);$('#lookupBarcode').addEventListener('click',()=>{const code=$('#manualBarcode').value;stopScanner();scannerDialog.close();lookupBarcode(code)});$('#manualBarcode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#lookupBarcode').click()}});
 $('#addButton').addEventListener('click',()=>openEditor());$('#closeDialog').addEventListener('click',()=>itemDialog.close());$('#cancelDialog').addEventListener('click',()=>itemDialog.close());$('#searchInput').addEventListener('input',render);
