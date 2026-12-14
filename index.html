@@ -67,6 +67,8 @@
     <label class="field-label shopping-store-label" for="shoppingStore">Geschäft <span class="optional">optional</span></label>
     <input class="field shopping-store-field" id="shoppingStore" maxlength="60" placeholder="z. B. REWE" autocomplete="organization">
     <p class="dialog-copy">Als knapp markierte Artikel erscheinen hier automatisch. Du kannst auch eigene Einträge hinzufügen.</p>
+    <button class="secondary-button shopping-scan-button" id="shoppingScanButton" type="button"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 12h8M9 9v6m6-6v6"/></svg><span>Artikel scannen</span></button>
+    <p class="scanner-note shopping-scan-status" id="shoppingScanStatus" aria-live="polite" hidden></p>
     <form id="shoppingForm" class="shopping-form">
       <label class="field-label" for="shoppingName">Artikel</label>
       <div class="shopping-add-row"><input class="field" id="shoppingName" maxlength="60" placeholder="z. B. Bananen" required><button class="primary-button" type="submit" aria-label="Zur Einkaufsliste hinzufügen">＋</button></div>
